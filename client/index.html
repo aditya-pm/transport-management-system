@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Booking Management</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🚎</span>
+                <h1>TranspoSys</h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </li>
+                <li data-target="vehicles">
+                    <span class="nav-icon">🚌</span> Vehicles
+                </li>
+                <li data-target="drivers">
+                    <span class="nav-icon">🧑‍✈️</span> Drivers
+                </li>
+                <li data-target="routes">
+                    <span class="nav-icon">🗺️</span> Routes
+                </li>
+                <li data-target="schedules">
+                    <span class="nav-icon">📅</span> Schedules
+                </li>
+                <li data-target="passengers">
+                    <span class="nav-icon">👥</span> Passengers
+                </li>
+                <li data-target="bookings">
+                    <span class="nav-icon">🎟️</span> Bookings
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <h2>Overview</h2>
+                <div class="user-profile">
+                    <div class="avatar"></div>
+                    <span>Aditya Menon</span>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="page-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card glass">
+                            <h3 class="stat-title">Total Revenue</h3>
+                            <p class="stat-value" id="stat-revenue">₹0</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3 class="stat-title">Total Bookings</h3>
+                            <p class="stat-value" id="stat-bookings">0</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3 class="stat-title">Total Vehicles</h3>
+                            <p class="stat-value" id="stat-vehicles">0</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3 class="stat-title">Max Payment</h3>
+                            <p class="stat-value" id="stat-max-payment">₹0</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Vehicles Section -->
+                <section id="vehicles" class="page-section">
+                    <div class="section-header">
+                        <h2>Fleet Management</h2>
+                        <button class="btn-primary" onclick="toggleForm('vehicle-form')">+ Add Vehicle</button>
+                    </div>
+                    
+                    <div class="glass form-container hidden" id="vehicle-form">
+                        <h3>New Vehicle</h3>
+                        <form id="formAddVehicle">
+                            <input type="text" id="v_reg_no" placeholder="Registration No (e.g., TN01AB1234)" required>
+                            <input type="text" id="v_model" placeholder="Model (e.g., Volvo AC)" required>
+                            <input type="number" id="v_capacity" placeholder="Capacity (e.g., 40)" required>
+                            <button type="submit" class="btn-primary">Save Vehicle</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container glass">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Registration No</th>
+                                    <th>Model</th>
+                                    <th>Capacity</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-vehicles">
+                                <!-- Data injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Drivers Section -->
+                <section id="drivers" class="page-section">
+                    <div class="section-header">
+                        <h2>Driver Management</h2>
+                        <button class="btn-primary" onclick="toggleForm('driver-form')">+ Add Driver</button>
+                    </div>
+                    
+                    <div class="glass form-container hidden" id="driver-form">
+                        <h3>New Driver</h3>
+                        <form id="formAddDriver">
+                            <input type="text" id="d_name" placeholder="Driver Name" required>
+                            <input type="text" id="d_license" placeholder="License Number" required>
+                            <input type="text" id="d_phone" placeholder="Phone Number" required>
+                            <input type="number" id="d_experience" placeholder="Experience (Years)" required>
+                            <button type="submit" class="btn-primary">Save Driver</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container glass">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>License</th>
+                                    <th>Phone</th>
+                                    <th>Experience</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-drivers">
+                                <!-- Data injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Routes Section -->
+                <section id="routes" class="page-section">
+                    <div class="section-header">
+                        <h2>Routes</h2>
+                        <button class="btn-primary" onclick="toggleForm('route-form')">+ Add Route</button>
+                    </div>
+
+                     <div class="glass form-container hidden" id="route-form">
+                        <h3>New Route</h3>
+                        <form id="formAddRoute">
+                            <input type="text" id="r_source" placeholder="Source City" required>
+                            <input type="text" id="r_dest" placeholder="Destination City" required>
+                            <input type="number" step="0.01" id="r_dist" placeholder="Distance (km)" required>
+                            <button type="submit" class="btn-primary">Save Route</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container glass">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Source</th>
+                                    <th>Destination</th>
+                                    <th>Distance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-routes"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Schedules Section -->
+                <section id="schedules" class="page-section">
+                    <div class="section-header">
+                        <h2>Schedules</h2>
+                        <button class="btn-primary" onclick="toggleForm('schedule-form')">+ Create Schedule</button>
+                    </div>
+
+                     <div class="glass form-container hidden" id="schedule-form">
+                        <h3>Assign Driver and Vehicle to Route</h3>
+                        <form id="formAddSchedule">
+                            <input type="number" id="s_rid" placeholder="Route ID" required>
+                            <input type="number" id="s_vid" placeholder="Vehicle ID" required>
+                            <input type="number" id="s_did" placeholder="Driver ID (Assign Driver)" required>
+                            <div style="display: flex; flex-direction: column; gap:4px">
+                                <label style="font-size:0.8rem;color:var(--text-muted)">Departure</label>
+                                <input type="datetime-local" id="s_dep" required>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap:4px">
+                                <label style="font-size:0.8rem;color:var(--text-muted)">Arrival</label>
+                                <input type="datetime-local" id="s_arr" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Schedule Trip</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container glass">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Route</th>
+                                    <th>Vehicle</th>
+                                    <th>Assigned Driver</th>
+                                    <th>Departure</th>
+                                    <th>Arrival</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-schedules"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Passengers Section -->
+                <section id="passengers" class="page-section">
+                    <div class="section-header">
+                        <h2>Passengers</h2>
+                        <button class="btn-primary" onclick="toggleForm('passenger-form')">+ Add Passenger</button>
+                    </div>
+
+                    <div class="glass form-container hidden" id="passenger-form">
+                        <h3>New Passenger</h3>
+                        <form id="formAddPassenger">
+                            <input type="text" id="p_name" placeholder="Full Name" required>
+                            <input type="text" id="p_phone" placeholder="Phone Number" required>
+                            <input type="email" id="p_email" placeholder="Email Address" required>
+                            <button type="submit" class="btn-primary">Save Passenger</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container glass">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-passengers">
+                                <!-- Data injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Bookings Section -->
+                <section id="bookings" class="page-section">
+                    <div class="section-header">
+                        <h2>Recent Bookings</h2>
+                        <button class="btn-primary" onclick="toggleForm('booking-form')">+ New Booking</button>
+                    </div>
+
+                     <div class="glass form-container hidden" id="booking-form">
+                        <h3>New Booking</h3>
+                        <form id="formAddBooking">
+                            <input type="number" id="b_pid" placeholder="Passenger ID" required>
+                            <input type="number" id="b_sid" placeholder="Schedule ID" required>
+                            <input type="number" id="b_seat" placeholder="Seat No" required>
+                            <input type="date" id="b_date" required>
+                            <button type="submit" class="btn-primary">Confirm Booking</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container glass">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ref ID</th>
+                                    <th>Passenger</th>
+                                    <th>Route</th>
+                                    <th>Seat No</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-bookings">
+                                <!-- Data injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

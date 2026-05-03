@@ -1,0 +1,1291 @@
+TRANSPORT  BOOKING  
+MANAGEMENT
+ 
+SYSTEM
+ 
+21CSC205P  Database  Management  Systems  A  
+MINI
+ 
+PROJECT
+ 
+REPORT
+  Submitted  by  VIGNESH  JAGAJEETH  R  P  
+[RA2411003012553]
+ 
+ ADITYA  PRAVEEN  MENON  
+[RA2411003012525]
+ 
+Under  the  Guidance  of  DR.  SHYNI  SHAJAHAN  (Assistant  Professor,  Department  of  Computing  Technologies)   in  partial  fulfillment  of  the  requirements  for  the  
+degree
+ 
+of
+ 
+BACHELOR  OF  TECHNOLOGY  in  COMPUTER  SCIENCE  ENGINEERING    
+ 
+ DEPARTMENT  OF  NETWORKING  AND  
+COMMUNICATIONS SCHOOL  OF  COMPUTING  COLLEGE  OF  ENGINEERING  AND  TECHNOLOGY  
+SRM
+ 
+INSTITUTE
+ 
+OF
+ 
+SCIENCE
+ 
+AND
+ 
+TECHNOLOGY
+ 
+KATTANKULATHUR-
+ 
+603
+ 
+203
+ 
+MAY  2026  
+
+ 
+SRM  INSTITUTE  OF  SCIENCE  AND  
+TECHNOLOGYKATTANKULATHUR
+ 
+–
+ 
+603
+ 
+203
+  BONAFIDE  CERTIFICATE    
+ Certified   that   Project   report    titled   “ TRANSPORT   BOOKING  M  A  N  A  G  E  
+M
+ 
+E
+ 
+N
+ 
+T
+ 
+S
+ 
+Y
+ 
+S
+ 
+T
+ 
+E
+ 
+M
+ 
+”
+ 
+is
+ 
+the
+ 
+bonafide
+ 
+work
+ 
+of
+ 
+“
+DIVYAN
+ 
+DHAWAN
+   
+[RA2411003012536],
+   
+ADITYA
+   
+PRAVEEN
+   
+MENON
+ [RA2411003012525]”  who  carried  out  the  21CSC205P  Database  Management  
+Systems
+ 
+mini
+ 
+project
+ 
+work
+ 
+under
+ 
+my
+ 
+supervision.
+                
+ DR.  SHYNI  SHAJAHAN  DR.  G  NIRANJANA  ASSISTANT  PROFESSOR  Department  of  C.Tech  
+PROFESSOR  AND  HEAD  Department  of  C.Tech  
+ 
+
+ABSTRACT    The  rapid  growth  of  the  vehicle  booking  and  rental  industry  has  created  an  urgent  need  for  
+automation.
+ 
+Traditional
+ 
+methods
+ 
+or
+ 
+more
+ 
+manual
+ 
+methods
+ 
+of
+ 
+management
+ 
+and
+ 
+recording
+ 
+bookings,
+ 
+passenger
+ 
+information
+ 
+and
+ 
+payment
+ 
+data
+ 
+etc.
+ 
+often
+ 
+lead
+ 
+to
+ 
+delays
+ 
+in
+ 
+service
+ 
+and
+ 
+discrepancies
+ 
+in
+ 
+the
+ 
+actual
+ 
+data
+ 
+recorded.
+ 
+The  transport  Booking  Management  System  is  designed  to  automate  and  optimize  Transport  
+related
+ 
+activities
+ 
+using
+ 
+a
+ 
+database
+ 
+driven
+ 
+solution.
+ 
+The
+ 
+project
+ 
+manages
+ 
+transport
+ 
+entities
+ 
+such
+ 
+as
+ 
+vehicles,
+ 
+drivers,
+ 
+routes,
+ 
+schedules,
+ 
+passengers,
+ 
+bookings,
+ 
+payments
+ 
+and
+ 
+maintenance
+ 
+records
+ 
+in
+ 
+a
+ 
+structured
+ 
+easy
+ 
+to
+ 
+access
+ 
+and
+ 
+related
+ 
+manner.
+ 
+The  solution  uses  MySQL  to  create  and  implement  the  database,  and  uses  database  design  
+techniques
+ 
+such
+ 
+as
+ 
+E-R
+ 
+modelling,
+ 
+relational
+ 
+schemas
+ 
+and
+ 
+normalisation
+ 
+to
+ 
+ensure
+ 
+minimal
+ 
+data
+ 
+redundancy
+ 
+and
+ 
+maximum
+ 
+data
+ 
+integrity.
+ 
+The
+ 
+project
+ 
+includes
+ 
+advanced
+ 
+SQL
+ 
+operations
+ 
+such
+ 
+as
+ 
+joins,
+ 
+subqueries,
+ 
+views,
+ 
+triggers,
+ 
+and
+ 
+transaction
+ 
+control
+ 
+for
+ 
+concurrency
+ 
+and
+ 
+recovery.
+ 
+To  summarise,  the  project  provides  a  scalable  long-term  platform  for  transport  
+organisations
+ 
+to
+ 
+be
+ 
+able
+ 
+to
+ 
+improve
+ 
+booking
+ 
+accuracy,
+ 
+enhance
+ 
+and
+ 
+streamline
+ 
+data
+ 
+collection
+ 
+to
+ 
+be
+ 
+more
+ 
+reliable
+ 
+and
+ 
+enable
+ 
+better
+ 
+future
+ 
+planning
+ 
+through
+ 
+organised
+ 
+data
+ 
+management.
+ 
+ 
+TABLE  OF  CONTENTS     
+Chapter  No.  
+Title Page  
+ ABSTRACT   Problem   understanding,   Identification   of   Entity   and   Relationships,  1  Construction  of  DB  using  ER  Model  for  their  project   Design  of  Relational  Schemas,  Creation  of  Database  and  Tables  for  their  2  project   3.1Writing  queries  based  on  the  concepts  of  Aggregate  functions,   constraints,  sets   3  3.2  Writing  complex  queries  based  on  subqueries,  joins  and  views   3.3  Writing  complex  queries  based  on  the  concepts  of  functions,  Triggers,  
+Cursors
+ 
+and
+ 
+Exception
+ 
+Handling
+ 
+4.1  Analysing  the  pitfalls,  identifying  the  dependencies,  and  applying   Normalizations-  1NF,  2NF,  3NF  4  4.2  Analysing  the  pitfalls,  identifying  the  dependencies,  and  applying   Normalizations-  4NF,  5NF   5  Implementation  of  concurrency  control  and  recovery  mechanisms.   6  Front-end  And  Back-End  Implementation  code   7  Results  and  Discussions  
+ 
+LIST  OF  FIGURES       
+Figure  No.  
+1   2   3   4   5  
+Name Page  no.  
+ 
+LIST  OF  TABLES       
+Figure  No.  
+1   2   3   4   5  
+Name Page  no.  
+ 
+CHAPTER  1    PROBLEM  UNDERSTANDING,  IDENTIFICATION  OF  
+ENTITY
+ 
+AND
+ 
+RELATIONSHIPS,
+ 
+CONSTRUCTION
+ 
+OF
+ 
+DB
+ 
+USING
+ 
+ER
+ 
+MODEL
+ 
+FOR
+ 
+THE
+ 
+“TRANSPORT
+ 
+BOOKING
+ 
+MANAGEMENT
+ 
+SYSTEM”
+ 
+ 1.1  Introduction  Transportation  systems  play  a  very  important  role  in  connecting  people  and  goods  
+across
+ 
+cities
+ 
+and
+ 
+regions.
+ 
+With
+ 
+the
+ 
+increasing
+ 
+demand
+ 
+for
+ 
+organized
+ 
+travel
+ 
+services,
+ 
+manual
+ 
+management
+ 
+of
+ 
+vehicles,
+ 
+routes,
+ 
+drivers,
+ 
+and
+ 
+passenger
+ 
+bookings
+ 
+is
+ 
+inefficient
+ 
+and
+ 
+error-prone.
+  The  Transport  Booking  Management  System  is  designed  to  automate  and  optimize  
+transport
+ 
+operations
+ 
+by
+ 
+maintaining
+ 
+a
+ 
+centralized
+ 
+record
+ 
+of
+ 
+vehicles,
+ 
+drivers,
+ 
+routes,
+ 
+passengers,
+ 
+and
+ 
+bookings.
+ 
+The
+ 
+system
+ 
+allows
+ 
+for
+ 
+efficient
+ 
+scheduling,
+ 
+ticket
+ 
+booking,
+ 
+monitoring
+ 
+of
+ 
+fleet
+ 
+performance,
+ 
+and
+ 
+financial
+ 
+analysis.
+  This  project  utilizes  the  backend  database  to  store  and  manage  transport-related  data  in  
+a
+ 
+structured
+ 
+and
+ 
+reliable
+ 
+manner.
+  1.2  Motivation  Traditional  transport  management  relies  heavily  on  manual  registers  and  isolated  
+systems,
+ 
+leading
+ 
+to:
+ ●  Inconsistency  in  Data  ●  Booking  conflicts  ●  Delays  in  reporting  ●  Poor  fleet  utilization   Our  project  aims  to:  ●  Digitize  transport  operations  ●  Improve  data  accuracy  ●  Enable  real-time  booking  management  ●  Enhance  decision-making  using  analytics  By  implementing  this  system,  transport  operators  can  reduce  operational  costs  and  
+improve
+ 
+customer
+ 
+satisfaction.
+   1.3  Scope  
+ 
+Traditional  transport  management  relies  heavily  on  manual  registers  and  isolated  systems,  
+leading
+ 
+to:
+ 
+●  Data  inconsistency  
+●  Booking  conflicts  
+●  Delays  in  reporting  
+●  Poor  fleet  utilization  
+The  motivation  behind  this  project  is  to:  
+●  Digitize  transport  operations  
+●  Improve  data  accuracy  
+●  Enable  real-time  booking  management  
+●  Enhance  decision-making  using  analytics  
+By  implementing  this  system,  transport  operators  can  reduce  operational  costs  and  improve  
+customer
+ 
+satisfaction.
+   1.4  Problem  Statement  
+Existing  transport  management  systems  suffer  from  a  lack  of  centralized  databases,  manual  
+booking
+ 
+processes,
+ 
+duplicate
+ 
+records,
+ 
+poor
+ 
+reporting
+ 
+mechanisms,
+ 
+and
+ 
+limited
+ 
+data
+ 
+security
+ 
+Hence,  there  is  a  need  for  a  computerized  system  that  stores,  processes,  and  retrieves  
+transport-related
+ 
+information
+ 
+efficiently
+ 
+while
+ 
+ensuring
+ 
+data
+ 
+integrity,
+ 
+consistency,
+ 
+and
+ 
+scalability.
+   1.5  Project  Requirements  
+1.5.1  Hardware  Requirements  
+●  Processor:  Intel  i3  or  above  
+●  RAM:  4  GB  minimum  
+●  Hard  Disk:  100  GB  
+1.5.2  Software  Requirements  
+●  Operating  System:  Windows/Linux  
+●  Database:  MySQL  8.0  
+●  Front-End:  HTML/CSS/Java/PHP  (optional)  
+●  Server:  XAMPP  /  WAMP   
+1.6  Identification  of  Entity  and  Relationships   1.6.1  Entities  
+Table  1.1:  Transport  Database  Schema   
+ENTITY  NAME  DESCRIPTION  Vehicle  Stores  vehicle  details  Driver  Stores  driver  information  Route  Contains  route  data  Schedule  Manages  travel  timings  Passenger  Stores  passenger  details  Booking  Stores  ticket  bookings  Payment  Stores  payment  records  Maintenance  Stores  vehicles  servicing  data    1.6.2  Entity  Attributes  
+Table  1.2:  Entities  and  their  Attributes   
+VEHICLE  DRIVER  ROUTE  SCHEDULE  vehicle_id  (PK)  driver_id  (PK)  route_id  (PK)  schedule_id  (PK)  registration_no  name  source  route_id  (FK)  model  license_no  destination  vehicle_id  (FK)  capacity  phone  distance  driver_id  (FK)  status  experience   departure_time     arrival_time  
+ PASSENGER  BOOKING  PAYMENT  MAINTENANCE  passenger_id  (PK)  booking_id  (PK)  payment_id  (PK)  maintenance_id  (PK)  name  passenger_id  (FK)  booking_id  (FK)  vehicle_id  (FK)  phone  schedule_id  (FK)  amount  service_date  email  seat_no  payment_mode  cost   booking_date  payment_date  remarks   status    
+ 1.7   Construction  of  DB  Using  ER  Model  for  the  Transport  Booking  
+Management
+ 
+System
+ 
+ 
+1.7.1  Identification  of  Relationships   
+Relationship  Entities  Involved  Type  Assigned  Driver  –  Schedule  One-to-Many  Operates  Vehicle  –  Schedule  One-to-Many  Travels  On  Route  –  Schedule  One-to-Many  Makes  Passenger  –  Booking  One-to-Many  Pays  Booking  –  Payment  One-to-One  Maintains  Vehicle  –  Maintenance  One-to-Many   
+ 
+CHAPTER  2  Design  of  Relational  Schemas,  Creation  of  Database  and  Tables  
+for
+ 
+Transport
+ 
+Booking
+ 
+Management
+ 
+System
+ 
+ 2.1  Relational  Schema  for  Transport  Booking  Management  System   
+Figure  2.1.1:  Relational  Schema  for  Transport  Booking  Management  System  (as  generated  
+on
+ 
+MySQL
+ 
+Workbench)
+ 
+The  figure  2.1  depicts  the  relational  schema  for  the  Transport  Booking  Management  System.  
+Each
+ 
+table
+ 
+is
+ 
+designed
+ 
+to
+ 
+represent
+ 
+a
+ 
+specific
+ 
+entity
+ 
+identified
+ 
+during
+ 
+the
+ 
+modelling
+ 
+phase.
+ 
+Primary
+ 
+keys
+ 
+uniquely
+ 
+identify
+ 
+records,
+ 
+while
+ 
+foreign
+ 
+keys
+ 
+establish
+ 
+relationships
+ 
+between
+ 
+tables.
+ 
+Appropriate
+ 
+constraints
+ 
+such
+ 
+as
+ 
+NOT
+ 
+NULL,
+ 
+UNIQUE,
+ 
+and
+ 
+DEFAULT
+ 
+are
+ 
+applied
+ 
+to
+ 
+maintain
+ 
+data
+ 
+integrity,
+ 
+consistency,
+ 
+and
+ 
+reliability.
+ 
+This
+ 
+structured
+ 
+design
+ 
+supports
+ 
+efficient
+ 
+data
+ 
+storage,
+ 
+retrieval,
+ 
+and
+ 
+transaction
+ 
+processing.
+ 
+ 
+
+ 
+Fig  2.1.2  Entity-Relations  Diagram  for  the  Transport  Booking  Management  System  
+2.2  Description  of  Tables  
+Table  2.1:  Vehicle  
+●  Purpose:  Stores  vehicle  details  ●  Primary  Key:  vehicle_id  ●  Data  Types  and  Constraints:  o  vehicle_id:  INT,  PK  o  registration_no:  VARCHAR(20),  Unique  o  model:  VARCHAR(50),  NOT  NULL  o  capacity:  INT,  NOT  NULL  o  status:  VARCHAR(20),  DEFAULT  ‘Active’    Table  2.2:  Driver  
+●  Purpose:  Stores  driver  information  ●  Primary  Key:  driver_id  ●  Data  Types  and  Constraints:  o  driver_id:  INT,  PK  o  license_no:  VARCHAR(25),  Unique  o  phone:  VARCHAR(15),  NOT  NULL  o  experience:  INT,  -  
+ 
+
+Table  2.3:  Booking  
+●  Purpose:  Stores  ticket  bookings  ●  Primary  Key:  booking_id  ●  Data  Types  and  Constraints:  o  booking_id:  INT,  PK  o  passenger_id:  INT,  FK  o  schedule_id:  INT,  FK  o  seat_no:  INT,  NOT  NULL  o  status:  VARCHAR(20),  DEFAULT  ‘Booked’  
+Table
+ 
+2.4:
+ 
+Route
+ 
+●  Purpose:  Contains  route  data  ●  Primary  Key:  route_id  ●  Data  Types  and  Constraints:  o  route_id:  INT,  PK  o  source:  VARCHAR(50),  NOT  NULL  o  destination:  VARCHAR(50),  NOT  NULL  o  distance:  DECIMAL(6,2),  --  
+Table
+ 
+2.5
+ 
+Schedule
+ 
+●  Purpose:  Manages  schedule  timings  ●  Primary  Key:  schedule_id  ●  Data  Types  and  Constraints:  o  schedule_id:  INT,  PK  o  route_id:  INT,  FK  o  driver_id:  INT,  FK  o  vehicle_id:  INT,  FK  o  departure_time:  DATETIME,  NOT  NULL  o  arrival_time:  DATETIME,  NOT  NULL  
+Table
+ 
+2.6:
+ 
+Passenger
+ 
+●  Purpose:  Stores  passenger  details  ●  Primary  Key:  passenger_id  ●  Data  Types  and  Constraints:  o  passenger_id:  INT,  PK  o  name:  VARCHAR(50),  NOT  NULL  o  phone:  VARCHAR(15),  UNIQUE  o  email:  VARCHAR(50),  UNIQUE  
+Table  2.7  Payment  
+●  Purpose:  Stores  payment  records  ●  Primary  Key:  payment_id  
+ 
+●  Data  Types  and  Constraints:  o  payment_id:  INT,  PK  o  booking_id:  INT,  FK  o  amount:  DECIMAL(8,2),  NOT  NULL  o  payment_mode:  VARCHAR(20),  NOT  NULL  o  payment_date:  DATE,  NOT  NULL  
+Table
+ 
+2.8
+ 
+Maintenance
+ 
+●  Purpose:  Stores  vehicle  servicing  data  ●  Primary  Key:  maintenance_id  ●  Data  Types  and  Constraints:  o  maintenance_id:  INT,  PK  o  vehicle_id:  INT,  FK  o  service_date:  DATE,  NOT  NULL  o  cost:  DECIMAL(8,2),  NOT  NULL  o  remarks:  VARCHAR(100),  --    2.3  Creation  of  Database  and  Tables  -  DDL  Commands  
+2.3.1  Creating  Database  
+CREATE  DATABASE  transport_management;  
+USE
+ 
+transport_management;
+ 
+ 2.3.2  Vehicle  Table  
+CREATE  TABLE  Vehicle  (  
+vehicle_id  INT  AUTO_INCREMENT  PRIMARY  KEY,  
+registration_no  VARCHAR(20)  UNIQUE  NOT  NULL,  
+model
+ 
+VARCHAR(50)
+ 
+NOT
+ 
+NULL,
+ 
+capacity  INT  NOT  NULL,  
+status  VARCHAR(20)  DEFAULT  'Active'  
+);    2.3.3  Driver  Table  
+CREATE  TABLE  Driver  (  
+driver_id  INT  AUTO_INCREMENT  PRIMARY  KEY,  
+ 
+name  VARCHAR(50)  NOT  NULL,  
+license_no  VARCHAR(25)  UNIQUE  NOT  NULL,  
+phone
+ 
+VARCHAR(15)
+ 
+NOT
+ 
+NULL,
+ 
+experience  INT  
+);    2.3.4  Route  Table  
+CREATE  TABLE  Route  (  
+route_id  INT  AUTO_INCREMENT  PRIMARY  KEY,  
+source
+ 
+VARCHAR(50)
+ 
+NOT
+ 
+NULL,
+ 
+destination  VARCHAR(50)  NOT  NULL,  
+distance
+ 
+DECIMAL(6,2)
+ 
+);    2.3.5  Schedule  Table  
+CREATE  TABLE  Schedule  (  
+schedule_id  INT  AUTO_INCREMENT  PRIMARY  KEY,  
+route_id
+ 
+INT,
+ 
+vehicle_id  INT,  
+driver_id
+ 
+INT,
+ 
+departure_time  DATETIME,  
+arrival_time
+ 
+DATETIME,
+ 
+ FOREIGN  KEY  (route_id)  REFERENCES  Route(route_id),  
+FOREIGN
+ 
+KEY
+ 
+(vehicle_id)
+ 
+REFERENCES
+ 
+Vehicle(vehicle_id),
+ 
+FOREIGN
+ 
+KEY
+ 
+(driver_id)
+ 
+REFERENCES
+ 
+Driver(driver_id)
+ 
+);    2.3.6  Passenger  Table  
+ 
+CREATE  TABLE  Passenger  (  
+passenger_id  INT  AUTO_INCREMENT  PRIMARY  KEY,  
+name
+ 
+VARCHAR(50)
+ 
+NOT
+ 
+NULL,
+ 
+phone  VARCHAR(15),  
+email  VARCHAR(50)  
+);    2.3.7  Booking  Table  
+CREATE  TABLE  Booking  (  
+booking_id  INT  AUTO_INCREMENT  PRIMARY  KEY,  
+passenger_id  INT,  
+schedule_id
+ 
+INT,
+ 
+seat_no  INT  NOT  NULL,  
+booking_date
+ 
+DATE,
+ 
+status  VARCHAR(20)  DEFAULT  'Booked',    FOREIGN  KEY  (passenger_id)  REFERENCES  Passenger(passenger_id),  
+FOREIGN
+ 
+KEY
+ 
+(schedule_id)
+ 
+REFERENCES
+ 
+Schedule(schedule_id)
+ 
+);    2.3.8  Payment  Table  
+CREATE  TABLE  Payment  (  
+payment_id  INT  AUTO_INCREMENT  PRIMARY  KEY,  
+booking_id  INT,  
+amount  DECIMAL(8,2),  
+payment_mode
+ 
+VARCHAR(20),
+ 
+payment_date
+ 
+DATE,
+ 
+ FOREIGN  KEY  (booking_id)  REFERENCES  Booking(booking_id)  
+ 
+);    2.3.9  Maintenance  Table  
+CREATE  TABLE  Maintenance  (  
+maintenance_id  INT  AUTO_INCREMENT  PRIMARY  KEY,  
+vehicle_id
+ 
+INT,
+ 
+service_date  DATE,  
+cost
+ 
+DECIMAL(8,2),
+ 
+remarks  VARCHAR(100),    FOREIGN  KEY  (vehicle_id)  REFERENCES  Vehicle(vehicle_id)  
+);    2.4  Insertion  of  tuples  into  the  table  –  DML  commands  
+2.4.1  Vehicle  Table  
+INSERT  INTO  Vehicle  (registration_no,  model,  capacity,  status)  
+VALUES
+ 
+('TN01AB1234',  'Volvo  AC',  45,  'Active'),  
+('TN02CD5678',  'Ashok  Leyland',  50,  'Active'),  
+('TN03EF9012',
+ 
+'Tata
+ 
+Ultra',
+ 
+40,
+ 
+'Under
+ 
+Maintenance');
+ 
+vehicle_id  registration_no  model  capacity  status  1  TN01AB1234  Volvo  AC  45  Active  2  TN02CD5678  Ashok  Leyland  50  Active  3  TN03EF9012  Tata  Ultra  40  
+Under  Maintenance  
+ 2.4.2  Driver  Table  
+INSERT  INTO  Driver  (name,  license_no,  phone,  experience)  
+VALUES
+ 
+('Ramesh  Kumar',  'DL1234567',  '9876543210',  8),  
+('Suresh  Raj',  'DL7654321',  '9123456789',  5),  
+ 
+('Arun  Prakash',  'DL9988776',  '9012345678',  10);   
+driver_id  name  license_no  phone  experience  1  Ramesh  Kumar  DL1234567  9876543210  8  2  Suresh  Raj  DL7654321  9123456789  5  3  Arun  Prakash  DL9988776  9012345678  10  
+ 2.4.3  Route  Table  
+INSERT  INTO  Route  (source,  destination,  distance)  
+VALUES
+ 
+('Chennai',  'Bangalore',  350),  
+('Chennai',  'Coimbatore',  500),  
+('Bangalore',  'Mysore',  145);   
+route_id  source  destination  distance  1  Chennai  Bangalore  350  2  Chennai  Coimbatore  500  3  Bangalore  Mysore  145  
+ 2.4.4  Schedule  Table  
+INSERT  INTO  Schedule  (route_id,  vehicle_id,  driver_id,  departure_time,  arrival_time)  
+VALUES
+ 
+(1,  1,  1,  '2026-02-15  06:00:00',  '2026-02-15  12:00:00'),  
+(2,  2,  2,  '2026-02-16  07:00:00',  '2026-02-16  16:00:00'),  
+(3,  1,  3,  '2026-02-17  08:00:00',  '2026-02-17  11:00:00');   
+ schedule_id  route_id  vehicle_id  driver_id  departure_time  arrival_time  1  1  1  1  
+2026-02-15  06:00  
+2026-02-15  12:00  2  2  2  2  
+2026-02-16  07:00  
+2026-02-16  16:00  3  3  1  3  
+2026-02-17  08:00  
+2026-02-17  11:00  
+ 2.4.5  Passenger  Table  
+INSERT  INTO  Passenger  (name,  phone,  email)  
+VALUES
+ 
+ 
+('Anand  Kumar',  '9001122334',  'anand@gmail.com'), 
+('Priya  Sharma',  '9887766554',  'priya@gmail.com'), 
+('Rahul  Verma',  '9556677889',  'rahul@gmail.com'); 
+ passenger_id  name  phone  email  1  Anand  Kumar  9001122334  anand@gmail.com 2  Priya  Sharma  9887766554  priya@gmail.com 3  Rahul  Verma  9556677889  rahul@gmail.com 
+ 2.4.6  Booking  Table  
+INSERT  INTO  Booking  (passenger_id,  schedule_id,  seat_no,  booking_date,  status)  
+VALUES
+ 
+(1,  1,  12,  '2026-02-10',  'Booked'),  
+(2,  1,  15,  '2026-02-10',  'Booked'),  
+(3,  2,  20,  '2026-02-11',  'Booked');   
+booking_id  passenger_id  schedule_id  seat_no  booking_date  status  1  1  1  12  2026-02-10  Booked  2  2  1  15  2026-02-10  Booked  3  3  2  20  2026-02-11  Booked  
+ 2.4.7  Payment  Table  
+INSERT  INTO  Payment  (booking_id,  amount,  payment_mode,  payment_date)  
+VALUES
+ 
+(1,  1200.00,  'UPI',  '2026-02-10'),  
+(2,  1200.00,  'Credit  Card',  '2026-02-10'),  
+(3,  1500.00,  'Debit  Card',  '2026-02-11');   
+ payment_id  booking_id  amount  payment_mode  payment_date  1  1  1200.00  UPI  2026-02-10  2  2  1200.00  Credit  Card  2026-02-10  3  3  1500.00  Debit  Card  2026-02-11  
+ 2.4.8  Maintenance  Table  
+INSERT  INTO  Maintenance  (vehicle_id,  service_date,  cost,  remarks)  
+ 
+VALUES  
+(1,  '2026-01-05',  5000.00,  'Engine  oil  replacement'),  
+(2,  '2026-01-20',  3000.00,  'Brake  inspection'),  
+(3,  '2026-02-01',  8000.00,  'Major  servicing');   
+ maintenance_id  vehicle_id  service_date  cost  remarks  1  1  2026-01-05  5000.00  
+Engine  oil  replacement  2  2  2026-01-20  3000.00  
+Brake  inspection  3  3  2026-02-01  8000.00  
+Major  servicing  
+                           
+CHAPTER  3  Complex  queries  based  on  the  concepts  of  constraints,  sets,  
+joins,
+ 
+views,
+ 
+Triggers
+ 
+and
+ 
+Cursors.
+   3.1  Adding  Constraints  and  queries  based  on  constraints    Question:1     Ensure  vehicle  capacity    SQL  Statement:   ALTER  TABLE  Vehicle  ADD  CONSTRAINT  chk_capacity  
+CHECK
+ 
+(capacity
+ 
+>
+ 
+0);
+ SELECT  *  FROM  Vehicle;   Output:  
+  Question:2      Ensure  unique  phone  number  for  Passenger    SQL  Statement:   ALTER  TABLE  Passenger  ADD  CONSTRAINT  unique_phone  
+UNIQUE
+ 
+(phone);
+  Output:   Constraint  added  successfully.   
+
+ Question:3      Ensure  booking  status  is  either  'Booked'  or  'Paid'    SQL  Statement:   ALTER  TABLE  Booking  ADD  CONSTRAINT  chk_status  
+CHECK
+ 
+(status
+ 
+IN
+ 
+('Booked','Paid'));
+  Output:   Constraint  added  successfully.   3.2  Queries  based  on  Aggregate  Functions   
+Question:1  
+Total  revenue  
+SQL  Statement:   SELECT  SUM(amount)  FROM  Payment;   Output:    3900   Question:2  
+Average  vehicle  capacity  
+SQL  Statement:   SELECT  AVG(capacity)  FROM  Vehicle;    
+Output:   45   Question:3  
+Maximum  payment  
+SQL  Statement:   SELECT  MAX(amount)  FROM  Payment;   Output:   1500    3.3  Complex  queries  based  on  Sets  
+Question:1  
+Passengers  who  booked  
+SQL  Statement:   SELECT  passenger_id  FROM  Passenger  WHERE  passenger_id  IN  (SELECT  passenger_id  FROM  
+Booking);
+  Output:   1,  2,  3        
+Question:2  
+Routes  not  used  
+ SQL  Statement:  
+SELECT  route_id  FROM  Route  WHERE  route_id  NOT  IN  (SELECT  
+route_id
+ 
+FROM
+ 
+Schedule);
+                             Output:      
+ 
+ 
+ No  rows   Question:3  
+Drivers  assigned  to  schedules  
+SQL  Statement:   SELECT  driver_id  FROM  Driver  WHERE  driver_id  IN  (SELECT  driver_id  FROM  Schedule);   Output:   1,  2,  3             
+3.4  Complex  queries  based  on  Subqueries  
+Question:1  
+ Above  average  payment  
+SQL  Statement:    SELECT  *  FROM  Payment  WHERE  amount  >  (SELECT  AVG(amount)  
+FROM
+ 
+Payment);
+  Output:  
+Payment  with  amount  1500  
+Question:2  
+ Passengers  with  booking  
+SQL  Statement:    SELECT  name  FROM  Passenger  WHERE  passenger_id  IN  (SELECT  
+passenger_id
+ 
+FROM
+ 
+Booking);
+   Output:  
+Anand  Kumar,  Priya  Sharma,  Rahul  Verma  
+Question:3  
+ Vehicles  used  in  schedules  
+  
+SQL  Statement:    SELECT  *  FROM  Vehicle  WHERE  vehicle_id  IN  (SELECT  vehicle_id  
+FROM
+ 
+Schedule);
+  Output:  
+All  vehicles   
+ 
+3.5  Complex  queries  based  on  Joins  Question:1  Passenger  +  Booking  SQL  Statement:   SELECT  p.name,  b.seat_no  FROM  Passenger  p  JOIN  Booking  b  ON  p.passenger_id  =  b.passenger_id;   Output:  
+Anand  Kumar  -  12  
+Priya  Sharma  -  15  
+Rahul  Verma  -  20  
+ 
+ 
+ 
+ 
+ 
+Question:2  
+ Schedule  +  Route  
+SQL  Statement:    SELECT  s.schedule_id,  r.source,  r.destination  FROM  Schedule  s  JOIN  Route  r  ON  s.route_id  =  r.route_id;   Output:  
+1  Chennai  Bangalore  2  Chennai  Coimbatore  3  Bangalore  Mysore   Question:3  
+ Full  details  
+SQL  Statement:    SELECT  p.name,  r.source,  b.seat_no  FROM  Booking  b  JOIN  Passenger  p  ON  
+b.passenger_id=p.passenger_id
+ JOIN  Schedule  s  ON  
+b.schedule_id=s.schedule_id
+ JOIN  Route  r  ON  s.route_id=r.route_id;   Output:  
+Anand  Kumar  Chennai  12  Priya  Sharma  Chennai  15  Rahul  Verma  Chennai  20  
+ 
+ 3.6  Complex  queries  based  on  views  Question:1  Create  passenger  view  SQL  Statement:   CREATE  VIEW  passenger_view  AS  SELECT  name,  phone  FROM  Passenger;  SELECT  *  FROM  passenger_view;   Output:   All  passenger  names  and  phones   Question:2  Create  booking  view  SQL  Statement:   CREATE  VIEW  booking_view  AS  SELECT  booking_id,  seat_no  FROM  Booking;  SELECT  *  FROM  booking_view;  Output:   booking_id  and  seat_no   Question:3  Create  combined  view  SQL  Statement:   CREATE  VIEW  combined_view  AS  SELECT  p.name,  b.seat_no  FROM  Passenger  p  JOIN  Booking  b  ON  p.passenger_id=b.passenger_id;  SELECT  *  FROM  combined_view;    Output:   Passenger  name  with  seat  number   
+    
+ 3.7  Complex  queries  based  on  Triggers  Question:1  Auto  update  booking  status  SQL  Statement:   DELIMITER  $$  CREATE  TRIGGER  trig1  AFTER  INSERT  ON  Payment  FOR  EACH  ROW  BEGIN  UPDATE  Booking  SET  status='Paid'  WHERE  booking_id=NEW.booking_id;  END$$  DELIMITER  ;   Output:   Booking  status  updated  to  Paid   Question:2  Prevent  negative  payment  SQL  Statement:   DELIMITER  $$  CREATE  TRIGGER  trig2  BEFORE  INSERT  ON  Payment  FOR  EACH  ROW  BEGIN  IF  NEW.amount  <  0  THEN  SET  NEW.amount  =  0;  END  IF;  END$$  DELIMITER  ;    Output:   Negative  values  converted  to  0   
+  Question:3  Log  booking  insert  SQL  Statement:   CREATE  TABLE  booking_log(id  INT  AUTO_INCREMENT  
+PRIMARY
+ 
+KEY,
+ 
+msg
+ 
+VARCHAR(100));
+ DELIMITER  $$  CREATE  TRIGGER  trig3  AFTER  INSERT  ON  Booking  FOR  EACH  ROW  BEGIN  INSERT  INTO  booking_log(msg)  VALUES  ('New  booking  
+added');
+ END$$  DELIMITER  ;   Output:   Entry  added  to  booking_log       3.8  Complex  queries  based  on  Cursors  Question:1  List  passenger  names  SQL  Statement:   DELIMITER  $$  CREATE  PROCEDURE  cursor_passenger()  BEGIN  DECLARE  done  INT  DEFAULT  0;  DECLARE  pname  VARCHAR(50);  DECLARE  cur  CURSOR  FOR  SELECT  name  FROM  
+Passenger;
+ DECLARE  CONTINUE  HANDLER  FOR  NOT  FOUND  SET  
+done
+ 
+=
+ 
+1;
+  
+OPEN  cur;  read_loop:  LOOP  FETCH  cur  INTO  pname;  IF  done  THEN  LEAVE  read_loop;  END  IF;  SELECT  pname;  END  LOOP;  CLOSE  cur;  END$$  DELIMITER  ;  CALL  cursor_passenger();   Output:   Anand  Kumar,  Priya  Sharma,  Rahul  Verma   Question:2  List  vehicle  models  SQL  Statement:   DELIMITER  $$  CREATE  PROCEDURE  cursor_vehicle()  BEGIN  DECLARE  done  INT  DEFAULT  0;  DECLARE  vmodel  VARCHAR(50);  DECLARE  cur  CURSOR  FOR  SELECT  model  FROM  Vehicle;  DECLARE  CONTINUE  HANDLER  FOR  NOT  FOUND  SET  
+done
+ 
+=
+ 
+1;
+ OPEN  cur;  read_loop:  LOOP  FETCH  cur  INTO  vmodel;  IF  done  THEN  LEAVE  read_loop;  END  IF;  SELECT  vmodel;  END  LOOP;  CLOSE  cur;  END$$  DELIMITER  ;  CALL  cursor_vehicle();   Output:   Volvo  AC,  Ashok  Leyland,  Tata  Ultra   
+  Question:3  List  driver  names  SQL  Statement:   List  driver  namesDELIMITER  $$  CREATE  PROCEDURE  cursor_driver()  BEGIN  DECLARE  done  INT  DEFAULT  0;  DECLARE  dname  VARCHAR(50);  DECLARE  cur  CURSOR  FOR  SELECT  name  FROM  Driver;  DECLARE  CONTINUE  HANDLER  FOR  NOT  FOUND  SET  
+done
+ 
+=
+ 
+1;
+ OPEN  cur;  read_loop:  LOOP  FETCH  cur  INTO  dname;  IF  done  THEN  LEAVE  read_loop;  END  IF;  SELECT  dname;  END  LOOP;  CLOSE  cur;  END$$  DELIMITER  ;  CALL  cursor_driver();    Output:   Ramesh  Kumar,  Suresh  Raj,  Arun  Prakash   
+ 
+CHAPTER  4   ANALYZING  THE  PITFALLS,  IDENTIFYING  THE  
+DEPENDENCIES,
+ 
+AND
+ 
+APPLYING
+ 
+NORMALIZATIONS
+  (show  the  table  before  and  after  respective  normalization)  4.1  Analyse  the  Pitfalls  in  Relations  4.2  First  Normal  Form  4.2.1  :  Identify  Dependency  4.2.2  :  Apply  Normalization  to  1NF  
+ 
+4.3  Second  Normal  Form  4.3.1  :  Identify  Dependency  4.3.2  :  Apply  Normalization  to  2NF   4.4  Third  Normal  Form  4.4.1  :  Identify  Dependency  4.4.2  :  Apply  Normalization  to  3NF   4.5  BCNF  4.5.1  :  Identify  Dependency  4.5.2  :  Apply  Normalization  to  BCNF   4.6  Fourth  Normal  Form  4.6.1  :  Identify  Dependency  4.6.2  :  Apply  Normalization  to  4NF   4.7  Fifth  Normal  Form  4.7.1  :  Identify  Dependency  4.7.2  :  Apply  Normalization  to  5NF   CHAPTER  5  
+IMPLEMENTATION
+ 
+OF
+ 
+CONCURRENCY
+ 
+CONTROL
+ AND  RECOVERY  MECHANISMS   5.1  Introduction  to  Transactions  5.1.1  Properties  5.1.2  States  5.2  Transaction  Control  Language  (TCL)  5.2.1  Save  point  5.2.2  Commit  5.2.3  Rollback  
+ 
+5.3  create  5  transactions  for  your  project  and  execute  5.3.1  Transaction1  code  with  output  (min  5  
+transactions)
+ 
+Use
+ 
+savepoints,
+ 
+commit,
+ 
+rollback
+ <  Sample:  
+--  Step  1:  Start  transaction  by  updating  book  availability  UPDATE  Books  SET  available_copies  =  available_copies  –  1  WHERE  book_id  =  101;   --  Step  2:  Set  a  savepoint  after  first  change  SAVEPOINT  after_first_update;   --  Step  3:  Another  update  UPDATE  Books  SET  available_copies  =  available_copies  –  1  WHERE  book_id  =  
+102;
+  --  Step  4:  Oops!  Something's  wrong  with  second  update,  rollback  to  savepoint  ROLLBACK  TO  after_first_update;   --  Step  5:  Continue  with  a  safe  update  UPDATE  Books  SET  available_copies  =  available_copies  +  1  WHERE  book_id  =  
+101;
+  --  Step  6:  Commit  all  changes  since  savepoint  COMMIT;  >  
+ 
+Sample  2:  
+ 
+  
+ 
+
+5.3  Concurrency  control  5.3.1  Concurrency  control  Algorithms  5.3.1  Locking  commands  a.  Row-Level  Locking  –  SELECT  ...  FOR  UPDATE  b.  Table-Level  Locking  –  LOCK  TABLE  Lock  Modes   Lock  Mode  Description  
+ROW  SHARE  
+Allows  concurrent  access;  prevents  other  sessions  from  locking  the  table  exclusively.  
+ROW  EXCLUSIVE  
+Prevents  other  sessions  from  locking  in  share  mode.  Used  by  default  for  DML.  SHARE  
+Allows  queries  but  not  updates  or  deletes.  SHARE  ROW  EXCLUSIVE  
+A  mix;  more  restrictive  than  
+SHARE
+.  
+EXCLUSIVE  
+Prevents  all  other  access  —  full  table  lock.  
+ c.  COMMIT  –  Release  All  Locks  d.  ROLLBACK  –  Undo  Changes  &  Release  Locks  5.3.2  Example  (1  example  for  your  project)  
+ 
+CHAPTER  6  FRONT-END  AND  BACK-END  CODE  OF  <PROJECT  
+TITLE>
+ 
+ 6.1  Front–End  Module  codes  6.2  Database  connectivity  
+ 
+CHAPTER  7  
+RESULTS
+ 
+AND
+ 
+DISCUSSIONS
+ 
+ 7.1  Screenshots  of  front-end    7.2  Screenshots  of  Database  
+ 
+References  
+ 
